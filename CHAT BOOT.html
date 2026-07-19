@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BP Assistant - Présentation PFA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bp-bordeaux: #8B2332;
+            --bp-bordeaux-light: #A63A4B;
+            --bp-gold: #C9A227;
+            --bp-gold-light: #D4B84A;
+            --bp-dark: #1A1A2E;
+            --bp-gray: #4A4A5A;
+            --bp-light: #F5F0EB;
+            --bp-white: #FFFFFF;
+            --shadow-soft: 0 8px 32px rgba(139, 35, 50, 0.12);
+            --shadow-card: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: var(--bp-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .slide-frame {
+            width: 100%;
+            max-width: 1100px;
+            background: var(--bp-white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            overflow: hidden;
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .slide-header {
+            background: linear-gradient(135deg, var(--bp-bordeaux) 0%, var(--bp-bordeaux-light) 100%);
+            padding: 18px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .slide-header h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin: 0;
+            letter-spacing: 0.5px;
+        }
+
+        .slide-counter {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            font-weight: 600;
+            background: rgba(255,255,255,0.15);
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .slide-content {
+            flex: 1;
+            padding: 40px 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .slide-footer {
+            padding: 14px 32px;
+            background: #f8f6f3;
+            border-top: 1px solid #e8e4df;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--bp-gray);
+        }
+
+        .nav-bar {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: var(--bp-bordeaux);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: var(--bp-bordeaux-light);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(139, 35, 50, 0.3);
+        }
+
+        .nav-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .nav-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d0c8c0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--bp-bordeaux);
+            width: 28px;
+            border-radius: 5px;
+        }
+
+        .dot:hover {
+            background: var(--bp-bordeaux-light);
+        }
+
+        /* Title slide */
+        .title-slide {
+            text-align: center;
+            background: linear-gradient(135deg, var(--bp-bordeaux) 0%, #5c1824 100%);
+            color: white;
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .title-slide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,162,39,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .title-slide::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .title-badge {
+            background: rgba(201, 162, 39, 0.2);
+            border: 1px solid var(--bp-gold);
+            color: var(--bp-gold);
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            z-index: 1;
+        }
+
+        .title-slide h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 0 0 16px 0;
+            line-height: 1.15;
+            z-index: 1;
+        }
+
+        .title-slide h1 .gold { color: var(--bp-gold); }
+
+        .title-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 50px;
+            font-weight: 300;
+            z-index: 1;
+        }
+
+        .title-meta {
+            display: flex;
+            gap: 40px;
+            margin-top: 20px;
+            z-index: 1;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .meta-item { text-align: center; }
+        .meta-item .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.7;
+            margin-bottom: 6px;
+        }
+        .meta-item .value {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .title-logo-area {
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            z-index: 1;
+        }
+
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            background: var(--bp-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        /* Content slides */
+        .content-slide h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--bp-bordeaux);
+            margin: 0 0 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .content-slide .slide-icon { font-size: 1.6rem; }
+
+        .content-slide .subtitle {
+            color: var(--bp-gray);
+            font-size: 1rem;
+            margin-bottom: 28px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f0ebe5;
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        .info-card {
+            background: #faf8f5;
+            border-radius: 12px;
+            padding: 24px;
+            border-left: 4px solid var(--bp-bordeaux);
+        }
+
+        .info-card.gold { border-left-color: var(--bp-gold); }
+
+        .info-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--bp-bordeaux);
+            margin: 0 0 12px 0;
+            font-size: 1.05rem;
+        }
+
+        .info-card p, .info-card li {
+            color: var(--bp-gray);
+            font-size: 0.92rem;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        .info-card ul { margin: 0; padding-left: 18px; }
+        .info-card li { margin-bottom: 6px; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--bp-bordeaux) 0%, var(--bp-bordeaux-light) 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .highlight-box .number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--bp-gold);
+            display: block;
+        }
+
+        .highlight-box .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .feature-item {
+            background: #faf8f5;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .feature-item:hover {
+            border-color: var(--bp-bordeaux);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .feature-item .icon {
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .feature-item h5 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--bp-bordeaux);
+            margin: 0 0 6px 0;
+            font-size: 0.9rem;
+        }
+
+        .feature-item p {
+            color: var(--bp-gray);
+            font-size: 0.8rem;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tech-item {
+            background: white;
+            border: 2px solid #e8e4df;
+            border-radius: 12px;
+            padding: 20px 24px;
+            text-align: center;
+            min-width: 140px;
+            transition: all 0.2s ease;
+        }
+
+        .tech-item:hover {
+            border-color: var(--bp-bordeaux);
+            box-shadow: var(--shadow-card);
+        }
+
+        .tech-item .tech-icon { font-size: 2rem; margin-bottom: 8px; }
+
+        .tech-item h5 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--bp-bordeaux);
+            margin: 0 0 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .tech-item span { font-size: 0.8rem; color: var(--bp-gray); }
+
+        .timeline { display: flex; flex-direction: column; gap: 16px; }
+
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .timeline-dot {
+            width: 14px;
+            height: 14px;
+            background: var(--bp-bordeaux);
+            border-radius: 50%;
+            margin-top: 6px;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .timeline-dot::after {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 6px;
+            width: 2px;
+            height: calc(100% + 16px);
+            background: #e8e4df;
+        }
+
+        .timeline-item:last-child .timeline-dot::after { display: none; }
+
+        .timeline-content h5 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--bp-bordeaux);
+            margin: 0 0 4px 0;
+            font-size: 0.95rem;
+        }
+
+        .timeline-content p {
+            color: var(--bp-gray);
+            font-size: 0.88rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, #faf8f5 0%, #f5f0eb 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border-top: 3px solid var(--bp-gold);
+        }
+
+        .result-card .res-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--bp-bordeaux);
+        }
+
+        .result-card .res-label {
+            font-size: 0.82rem;
+            color: var(--bp-gray);
+            margin-top: 4px;
+        }
+
+        .perspective-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .persp-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #faf8f5;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            color: var(--bp-gray);
+        }
+
+        .persp-item .check {
+            color: var(--bp-gold);
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .screenshot-mockup {
+            background: linear-gradient(135deg, #f0ebe5 0%, #e8e2da 100%);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            border: 1px dashed #c8c0b8;
+        }
+
+        .screenshot-mockup .mock-title {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--bp-bordeaux);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .mock-chat {
+            background: white;
+            border-radius: 10px;
+            padding: 16px;
+            max-width: 320px;
+            margin: 0 auto;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .mock-msg-bot {
+            background: #faf8f5;
+            border-left: 3px solid var(--bp-bordeaux);
+            padding: 10px 14px;
+            border-radius: 0 10px 10px 10px;
+            margin-bottom: 10px;
+            text-align: left;
+            font-size: 0.82rem;
+            color: var(--bp-gray);
+        }
+
+        .mock-msg-user {
+            background: linear-gradient(135deg, var(--bp-bordeaux) 0%, var(--bp-bordeaux-light) 100%);
+            color: white;
+            padding: 10px 14px;
+            border-radius: 10px 0 10px 10px;
+            margin-left: 40px;
+            font-size: 0.82rem;
+            text-align: right;
+        }
+
+        .mock-buttons {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .mock-btn {
+            background: white;
+            border: 1px solid var(--bp-bordeaux);
+            color: var(--bp-bordeaux);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .thank-you {
+            text-align: center;
+            background: linear-gradient(135deg, var(--bp-bordeaux) 0%, #5c1824 100%);
+            color: white;
+            min-height: 620px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+        }
+
+        .thank-you h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 0 0 20px 0;
+        }
+
+        .thank-you h1 .gold { color: var(--bp-gold); }
+
+        .thank-you p {
+            font-size: 1.2rem;
+            opacity: 0.85;
+            margin-bottom: 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.1);
+            padding: 14px 24px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-item .c-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+        }
+
+        .contact-item .c-value {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .algo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 10px;
+        }
+
+        .algo-card {
+            background: #faf8f5;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: left;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
+        }
+
+        .algo-card:hover {
+            border-color: var(--bp-bordeaux);
+            box-shadow: var(--shadow-card);
+        }
+
+        .algo-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--bp-bordeaux);
+            margin-bottom: 8px;
+        }
+
+        .algo-card h5 {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--bp-bordeaux);
+            margin: 0 0 8px 0;
+            font-size: 1rem;
+        }
+
+        .algo-card p {
+            color: var(--bp-gray);
+            font-size: 0.85rem;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .two-col, .feature-grid, .result-grid, .perspective-list, .algo-grid { grid-template-columns: 1fr; }
+            .tech-stack { flex-wrap: wrap; }
+            .title-slide h1 { font-size: 1.8rem; }
+            .slide-content { padding: 24px; }
+            .title-meta { flex-direction: column; gap: 16px; }
+            .thank-you h1 { font-size: 2.2rem; }
+            .contact-info { flex-direction: column; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="slide-frame" id="slideFrame"></div>
+
+    <div class="nav-bar">
+        <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)">
+            <span>&#8592;</span> Précédent
+        </button>
+        <div class="nav-dots" id="navDots"></div>
+        <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">
+            Suivant <span>&#8594;</span>
+        </button>
+    </div>
+
+<script>
+const slides = [
+    {
+        type: 'title',
+        html: `
+            <div class="title-slide fade-in">
+                <div class="title-badge">Projet de Fin d'Année 2025-2026</div>
+                <h1>Chatbot Intelligent<br>pour la <span class="gold">Banque Populaire</span></h1>
+                <p class="title-subtitle">"BP Assistant" — Votre banque en ligne, partout, tout le temps</p>
+                <div class="title-meta">
+                    <div class="meta-item">
+                        <div class="label">Réalisé par</div>
+                        <div class="value">ZAHIR Fatima Zahra</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="label">Encadré par</div>
+                        <div class="value">Jamal El Youssefi</div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="label">Formation</div>
+                        <div class="value">Ingénierie Informatique</div>
+                    </div>
+                </div>
+                <div class="title-logo-area">
+                    <div class="logo-circle">&#127974;</div>
+                    <div style="text-align:left">
+                        <div style="font-family:Montserrat;font-weight:700;font-size:1.1rem">Ecole HESTIM</div>
+                        <div style="font-size:0.85rem;opacity:0.8">Engineering & Business School</div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        type: 'content',
+        title: 'Contexte & Problématique',
+        icon: '&#127919;',
+        subtitle: 'Pourquoi un chatbot pour la Banque Populaire ?',
+        html: `
+            <div class="two-col">
+                <div>
+                    <div class="info-card" style="margin-bottom:16px">
+                        <h4>&#128202; Contexte</h4>
+                        <p>L'intelligence artificielle et les chatbots connaissent un essor considérable dans le secteur bancaire. Les clients attendent des réponses instantanées <strong>24h/24, 7j/7</strong>.</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>&#9888;&#65039; Problématique</h4>
+                        <p>Comment permettre aux clients d'obtenir des informations précises et personnalisées sur les produits bancaires, à tout moment, sans se déplacer ?</p>
+                    </div>
+                </div>
+                <div>
+                    <div class="info-card gold">
+                        <h4>&#128308; Limites Actuelles</h4>
+                        <ul>
+                            <li>Pas de service d'assistance instantané 24h/24</li>
+                            <li>Information dispersée sur plusieurs supports</li>
+                            <li>Pas d'assistant virtuel interactif</li>
+                            <li>Attente au téléphone parfois longue</li>
+                            <li>Email : délai de 24 à 48 heures</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        type: 'content',
+        title: 'Objectifs du Projet',
+        icon: '&#127919;',
+        subtitle: 'Ce que nous avons visé et accompli',
+        html: `
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <span class="icon">&#127912;</span>
+                    <h5>Interface BP</h5>
+                    <p>Design professionnel aux couleurs Banque Populaire (bordeaux & or)</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">&#129504;</span>
+                    <h5>Base de Connaissances</h5>
+                    <p>100+ questions/réponses sur tous les services bancaires</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">&#128269;</span>
+                    <h5>Recherche Intelligente</h5>
+                    <p>Système de matching par mots-clés et synonymes</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">&#128241;</span>
+                    <h5>Responsive</h5>
+                    <p>Adaptation mobile, tablette et desktop</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">&#9889;</span>
+                    <h5>Rapidité</h5>
+                    <p>Temps de réponse inférieur à 2 secondes</p>
+                </div>
+                <div class="feature-item">
+                    <span class="icon">&#127758;</span>
+                    <h5>Déploiement Cloud</h5>
+                    <p>Accessibilité universelle via Streamlit Cloud</p>
+                </div>
+            </div>
+            <div style="margin-top:24px; text-align:center">
+                <div class="highlight-box" style="display:inline-block; padding: 20px 40px">
+                    <span class="number">100+</span>
+                    <span class="label">Questions couvertes &bull; 16 Catégories thématiques</span>
+                </div>
+            </div>
+        `
+    },
+    {
+        type: 'content',
+        title: 'Architecture du Système',
+        icon: '&#127959;&#65039;',
+        subtitle: 'Conception technique en 3 couches',
+        html: `
+            <div class="two-col">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h5>&#128187; Interface Utilisateur (Streamlit)</h5>
+                            <p>Design BP (Bordeaux/Or), messages formatés, boutons rapides, zone de saisie intuitive</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h5>&#9881;&#65039; Moteur de Traitement (Python)</h5>
+                            <p>Analyse de la question, recherche par mots-clés, recherche par synonymes, génération de réponse</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h5>&#128218; Base de Connaissances</h5>
+                            <p>100+ Q/R, 16 catégories, dictionnaire de synonymes, réponse par défaut</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="screenshot-mockup">
+                        <div class="mock-title">&#128052; BP Assistant</div>
+                        <div class="mock-chat">
+                            <div class="mock-msg-bot">Bonjour ! Je suis <strong>BP Assistant</strong>, votre guide bancaire virtuel. Posez-moi n'importe quelle question !</div>
+                            <div class="mock-msg-user">Comment ouvrir un compte ?</div>
+                            <div class="mock-msg-bot">Banque Populaire propose <strong>6 types de comptes</strong> adaptés à vos besoins...</div>
+                        </div>
+                        <div class="mock-buttons">
+                            <div class="mock-btn">Compte</div>
+                            <div class="mock-btn">Crédit</div>
+                            <div class="mock-btn">Taux</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `
+    },
+    {
+        type: 'content',
+        title: 'Choix Technologiques',
+        icon: '&#128187;',
+        subtitle: 'Stack technique moderne et efficace',
+        html: `
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-icon">&#128013;</div>
+                    <h5>Python</h5>
+                    <span>Langage principal</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">&#127880;</div>
+                    <h5>Streamlit</h5>
+                    <span>Framework Web</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">&#128025;</div>
+                    <h5>Git & GitHub</h5>
+                    <span>Versioning</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">&#9729;&#65039;</div>
+                    <h5>Streamlit Cloud</h5>
+                    <span>Hébergement</span>
+                </div>
+            </div>
+            <div class="two-col" style="margin-top:28px">
+                <div class="info-card">
+                    <h4>&#9989; Avantages Python</h4>
+                    <ul>
+                        <li>Simplicité et lisibilité du code</li>
+                        <li>Grande communauté et documentation</li>
+                        <li>Nombreuses bibliothèques disponibles</li>
+                        <li>Adoption massive en ML/IA</li>
+                    </ul>
+                </div>
+                <div class="info-card gold">
+                    <h4>&#9989; Avantages Streamlit</h4>
+                    <ul>
+                        <li>Développement rapide (prototypage en heures)</li>
+                        <li>Pas besoin de HTML/CSS/JS avancés</li>
+                        <li>Composants interactifs intégrés</li>
+                        <li>Déploiement facile sur Streamlit Cloud</li>
+                    </ul>
+                </div>
+            </div>
+        `
+    },
+    {
+        type: 'content',
+        title: 'Algorithme de Recherche',
+        icon: '&#129518;',
+        subtitle: 'Fonctionnement en 3 étapes intelligentes',
+        html: `
+            <div class="algo-grid">
+                <div class="algo-card">
+                    <div class="algo-num">01</div>
+                    <h5>Recherche Directe</h5>
+                    <p>Parcours du dictionnaire de connaissances. Si le mot-clé est trouvé dans la question &rarr; retourne la réponse immédiatement.</p>
+                </div>
+                <div class="algo-card">
+                    <div class="algo-num">02</div>
+                    <h5>Recherche par Synonymes</h5>
+                    <p>Parcours du dictionnaire de synonymes. Si un synonyme est trouvé &rarr; retourne la réponse de la catégorie correspondante.</p>
+                </div>
+                <div class="algo-card">
+                    <div class="algo-num">03</div>
+                    <h5>Réponse par Défaut</h5>
+                    <p>Si aucune correspondance n'est trouvée &rarr; message d'orientation vers le service client avec coordonnées.</p>
+                </div>
+            </div>
+            <div class="info-card gold" style="margin-top:20px; text-align:center;">
+                <h4>&#128202; Performance</h4>
+                <p style="font-size:1.1rem">Temps de réponse moyen : <strong style="color:var(--bp-bordeaux); font-size:1.3rem">&lt; 2 secondes</strong> &bull; Disponibilité : <strong style="color:var(--bp-bordeaux)">24h/24, 7j/7</strong></p>
+            </div>
+        `
+    },
+    {
+        type: 'content',
+        title: 'Résultats & Tests',
+        icon: '&#9989;',
+        subtitle: 'Validation complète du projet',
+        html: `
+            <div class="result-grid">
+                <div class="result-card">
+                    <div class="res-number">10/10</div>
+                    <div class="res-label">Tests unitaires OK</div>
+                </div>
+                <div class="result-card">
+                    <div class="res-number">8/8</div>
+                    <div class="res-label">Tests d'intégration OK</div>
+                </div>
+                <div class="result-card">
+                    <div class="res-number">5</div>
+                    <div class="res-label">Utilisateurs testeurs</div>
+                </div>
+                <div class="result-card">
+                    <div class="res-number">8.6/10</div>
+                    <div class="res-label">Note moyenne</div>
+                </div>
+            </div>
+            <div class="two-col" style="margin-top:24px">
+                <div class="info-card">
+                    <h4>&#128101; Feedback Utilisateurs</h4>
+                    <ul>
+                        <li><strong>Étudiant :</strong> Interface claire, réponses utiles (9/10)</li>
+                        <li><strong>Salarié :</strong> Rapide et pratique (8/10)</li>
+                        <li><strong>Retraité :</strong> Facile à utiliser (9/10)</li>
+                        <li><strong>Commerçant :</strong> Bonne base de connaissances (8/10)</li>
+                        <li><strong>MRE :</strong> Utile pour les transferts (9/10)</li>
+                    </ul>
+                </div>
+                <div class="info-card gold">
+                    <h4>&#127758; Déploiement</h4>
+                    <p style="margin-bottom:12px">Application déployée et accessible publiquement via Streamlit Cloud :</p>
+                    <div style="background:var(--bp-dark); color:var(--bp-gold); padding:10px 14px; border-radius:8px; font-family:monospace; font-size:0.85rem; word-break:break-all">
+                        hatbot-banque-populaire2-xxx.streamlit.app
+                    </div>
+                    <p style="margin-top:12px; font-size:0.85rem">&#10003; Sans téléchargement &bull; &#10003; Multi-device &bull; &#10003; Gratuit</p>
+                </div>
+            </div>
+        `
+    },
+    {
+        type: 'content',
+        title: "Perspectives d'Amélioration",
+        icon: '&#128640;',
+        subtitle: 'Évolutions futures envisagées',
+        html: `
+            <div class="perspective-list">
+                <div class="persp-item"><span class="check">&#9654;</span> Reconnaissance vocale intégrée</div>
+                <div class="persp-item"><span class="check">&#9654;</span> Historique sauvegardé en base de données</div>
+                <div class="persp-item"><span class="check">&#9654;</span> Multi-langue (français, arabe, anglais)</div>
+                <div class="persp-item"><span class="check">&#9654;</span> Intégration avec les API bancaires réelles</div>
+                <div class="persp-item"><span class="check">&#9654;</span> Tableau de bord administrateur</div>
+                <div class="persp-item"><span class="check">&#9654;</span> Analytics et statistiques d'utilisation</div>
+                <div class="persp-item"><span class="check">&#9654;</span> Intégration au site web officiel BP</div>
+                <div class="persp-item"><span class="check">&#9654;</span> Authentification des utilisateurs</div>
+                <div class="persp-item"><span class="check">&#9654;</span> Paiement et virements via le chatbot</div>
+                <div class="persp-item"><span class="check">&#9654;</span> Intelligence artificielle avancée (NLP)</div>
+            </div>
+            <div style="margin-top:24px; text-align:center">
+                <div class="highlight-box" style="display:inline-block; padding: 18px 36px">
+                    <span style="font-size:1.1rem; font-weight:600">Ce projet démontre le potentiel des chatbots dans le secteur bancaire pour améliorer l'expérience client et moderniser les services.</span>
+                </div>
+            </div>
+        `
+    },
+    {
+        type: 'thankyou',
+        html: `
+            <div class="thank-you fade-in">
+                <h1>Merci de votre <span class="gold">attention</span></h1>
+                <p>Des questions ?</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="c-label">Réalisé par</div>
+                        <div class="c-value">ZAHIR Fatima Zahra</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="c-label">École</div>
+                        <div class="c-value">HESTIM</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="c-label">Année</div>
+                        <div class="c-value">2025 - 2026</div>
+                    </div>
+                </div>
+                <div style="margin-top:40px; font-size:3rem">&#128052;</div>
+                <div style="margin-top:10px; font-family:Montserrat; font-weight:700; font-size:1.2rem; color:var(--bp-gold)">BP Assistant</div>
+            </div>
+        `
+    }
+];
+
+let currentSlide = 0;
+
+function renderSlide() {
+    const frame = document.getElementById('slideFrame');
+    const slide = slides[currentSlide];
+
+    if (slide.type === 'title' || slide.type === 'thankyou') {
+        frame.innerHTML = slide.html;
+    } else {
+        frame.innerHTML = `
+            <div class="slide-header">
+                <h3>BP Assistant &mdash; Chatbot Intelligent</h3>
+                <span class="slide-counter">${currentSlide + 1} / ${slides.length}</span>
+            </div>
+            <div class="slide-content content-slide fade-in">
+                <h2><span class="slide-icon">${slide.icon}</span> ${slide.title}</h2>
+                <div class="subtitle">${slide.subtitle}</div>
+                ${slide.html}
+            </div>
+            <div class="slide-footer">
+                <span>Projet de Fin d'Année &mdash; Ecole HESTIM</span>
+                <span>ZAHIR Fatima Zahra | 2025-2026</span>
+            </div>
+        `;
+    }
+    updateNav();
+}
+
+function updateNav() {
+    document.getElementById('prevBtn').disabled = currentSlide === 0;
+    document.getElementById('nextBtn').disabled = currentSlide === slides.length - 1;
+
+    const dotsContainer = document.getElementById('navDots');
+    dotsContainer.innerHTML = '';
+    slides.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'dot' + (i === currentSlide ? ' active' : '');
+        dot.onclick = () => { currentSlide = i; renderSlide(); };
+        dotsContainer.appendChild(dot);
+    });
+}
+
+function changeSlide(dir) {
+    const newSlide = currentSlide + dir;
+    if (newSlide >= 0 && newSlide < slides.length) {
+        currentSlide = newSlide;
+        renderSlide();
+    }
+}
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') changeSlide(1);
+    if (e.key === 'ArrowLeft') changeSlide(-1);
+});
+
+renderSlide();
+</script>
+</body>
+</html>
